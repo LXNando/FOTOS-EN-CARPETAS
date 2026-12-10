@@ -96,7 +96,7 @@ final class Storage {
         File[] fs = dir.listFiles();
         if (fs == null) return;
         for (File f : fs) {
-            if (f.isDirectory()) { c[0]++; deepCount(f, c); }
+            if (f.isDirectory()) { if (!f.getName().startsWith(".")) { c[0]++; deepCount(f, c); } }
             else if (isPhoto(f)) c[1]++;
         }
     }
@@ -106,7 +106,7 @@ final class Storage {
         if (fs == null) return;
         Arrays.sort(fs, (a, b) -> a.getName().compareToIgnoreCase(b.getName()));
         for (File f : fs) {
-            if (f.isDirectory()) collectPhotos(f, out);
+            if (f.isDirectory()) { if (!f.getName().startsWith(".")) collectPhotos(f, out); }
             else if (isPhoto(f) && f.length() > 0) out.add(f);
         }
     }

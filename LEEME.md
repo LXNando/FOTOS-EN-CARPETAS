@@ -2,6 +2,13 @@
 
 App para celular Android que funciona **sin internet**:
 
+- **🔍 Escanear (sin internet)**: lee el texto de la foto y crea las carpetas solo.
+  - Foto de la **hoja del ambiente** → lee «CÓDIGO DEL AMBIENTE: A3-123», crea la carpeta del ambiente
+    y guarda la foto en «Fotos generales» (opcional: dentro de la carpeta «UPSS …» y con las claves de la tabla).
+  - Foto de la **placa/sticker del equipo** → lee «CÓDIGO: M-14» y «SERIE: 082.37 - 09», crea
+    `Ambiente / M-14 / 082.37.09`, guarda ahí la foto de la placa y abre la cámara para fotografiar el equipo.
+  - Siempre muestra lo leído para corregirlo antes de crear. Funciona aunque estés dentro de una clave
+    o serie: ubica el ambiente solo.
 - Crear carpetas y subcarpetas (sin límite de niveles).
 - Entrar a una carpeta y tocar **📷 Tomar foto**: la foto se guarda directamente en esa carpeta.
 - Ver las fotos a pantalla completa: deslizar para pasar, pellizcar o doble toque para hacer zoom.

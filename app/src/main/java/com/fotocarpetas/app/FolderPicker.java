@@ -34,6 +34,12 @@ final class FolderPicker {
      */
     static void show(final Activity a, String title, File start, final File source,
                      List<File> moving, final Callback cb) {
+        show(a, title, "Mover aquí", start, source, moving, cb);
+    }
+
+    /** Igual que show(), con otro texto para el botón de confirmar (por ejemplo «Elegir esta»). */
+    static void show(final Activity a, String title, final String okLabel, File start, final File source,
+                     List<File> moving, final Callback cb) {
         final File root = Storage.root(a);
         final Set<String> hidden = new HashSet<>();
         for (File f : moving) if (f.isDirectory()) hidden.add(f.getAbsolutePath());
@@ -65,7 +71,7 @@ final class FolderPicker {
         final AlertDialog dialog = new AlertDialog.Builder(a)
                 .setTitle(title)
                 .setView(box)
-                .setPositiveButton("Mover aquí", null)
+                .setPositiveButton(okLabel, null)
                 .setNeutralButton("Nueva carpeta", null)
                 .setNegativeButton("Cancelar", null)
                 .create();
@@ -129,8 +135,8 @@ final class FolderPicker {
             boolean noSubfolders = rows.isEmpty() || (rows.size() == 1 && rows.get(0) == null);
             hint.setText(here
                     ? "Ya está en esta carpeta. Toca una carpeta para entrar en ella."
-                    : noSubfolders ? "Toca «Mover aquí» para moverlo a esta carpeta."
-                    : "Toca una carpeta para entrar, o «Mover aquí» para dejarlo en esta.");
+                    : noSubfolders ? "Toca «" + okLabel + "» para usar esta carpeta."
+                    : "Toca una carpeta para entrar, o «" + okLabel + "» para usar esta.");
         };
 
         list.setOnItemClickListener((parent, view, pos, id) -> {

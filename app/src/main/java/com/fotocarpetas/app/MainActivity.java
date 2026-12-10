@@ -63,7 +63,8 @@ public class MainActivity extends Activity {
     private TextView emptyView;
     private Adapter adapter;
     private int thumbSize;
-    private Button leftBtn, rightBtn;
+    private Button leftBtn, rightBtn, scanBtn;
+    private ScanController scan;
     /** Modo selección: tocar marca/desmarca varias carpetas y fotos para moverlas o eliminarlas juntas. */
     private boolean selecting;
     private final java.util.LinkedHashSet<String> selected = new java.util.LinkedHashSet<>();
@@ -81,7 +82,26 @@ public class MainActivity extends Activity {
         super.onCreate(state);
         root = Storage.root(this);
         current = root;
+        scan = new ScanController(this, new ScanController.Host() {
+            @Override
+            public File currentFolder() {
+                return current;
+            }
+
+            @Override
+            public void openFolder(File dir) {
+                navigate(dir);
+            }
+
+            @Override
+            public void takePhotoHere() {
+                takePhoto();
+            }
+        });
+        if (state == null) scan.cleanup();
         if (state != null) {
+            String sc = state.getString("pendingScan");
+            if (sc != null) scan.pending = new File(sc);
             String c = state.getString("current");
             if (c != null) {
                 File f = new File(c);
@@ -135,14 +155,20 @@ public class MainActivity extends Activity {
         bar.setBackgroundColor(Color.WHITE);
         bar.setElevation(dp(10));
         bar.setPadding(dp(10), dp(10), dp(10), dp(10));
-        Button newFolder = leftBtn = makeButton("📁  Nueva carpeta", false);
-        Button photo = rightBtn = makeButton("📷  Tomar foto", true);
+        Button newFolder = leftBtn = makeButton("📁 Carpeta", false);
+        scanBtn = makeButton("🔍 Escanear", false);
+        Button photo = rightBtn = makeButton("📷 Foto", true);
         LinearLayout.LayoutParams lp1 = new LinearLayout.LayoutParams(0, dp(56), 1f);
-        lp1.rightMargin = dp(5);
-        LinearLayout.LayoutParams lp2 = new LinearLayout.LayoutParams(0, dp(56), 1.25f);
-        lp2.leftMargin = dp(5);
+        lp1.rightMargin = dp(4);
+        LinearLayout.LayoutParams lpScan = new LinearLayout.LayoutParams(0, dp(56), 1.1f);
+        lpScan.leftMargin = dp(4);
+        lpScan.rightMargin = dp(4);
+        LinearLayout.LayoutParams lp2 = new LinearLayout.LayoutParams(0, dp(56), 1f);
+        lp2.leftMargin = dp(4);
         bar.addView(newFolder, lp1);
+        bar.addView(scanBtn, lpScan);
         bar.addView(photo, lp2);
+        scanBtn.setOnClickListener(v -> scan.start());
         page.addView(bar, new LinearLayout.LayoutParams(-1, ViewGroup.LayoutParams.WRAP_CONTENT));
 
         newFolder.setOnClickListener(v -> {
@@ -173,8 +199,11 @@ public class MainActivity extends Activity {
         Button b = new Button(this);
         b.setText(text);
         b.setAllCaps(false);
-        b.setTextSize(16);
+        b.setTextSize(14.5f);
         b.setTypeface(Typeface.DEFAULT_BOLD);
+        b.setMinWidth(0);
+        b.setMinimumWidth(0);
+        b.setPadding(dp(4), 0, dp(4), 0);
         b.setSingleLine(true);
         b.setEllipsize(TextUtils.TruncateAt.END);
         b.setStateListAnimator(null);
@@ -217,8 +246,8 @@ public class MainActivity extends Activity {
 
         boolean atRoot = current.equals(root);
         emptyView.setText(atRoot
-                ? "Aún no tienes carpetas.\n\nToca «Nueva carpeta» para crear la primera, o «Tomar foto» para guardar una foto aquí."
-                : "Esta carpeta está vacía.\n\nToca «Tomar foto» para guardar fotos aquí, o crea una subcarpeta.");
+                ? "Aún no tienes carpetas.\n\nToca «🔍 Escanear» y fotografía la hoja del ambiente para crear su carpeta automáticamente, o «📁 Carpeta» para crearla a mano."
+                : "Esta carpeta está vacía.\n\nToca «🔍 Escanear» y fotografía la placa de un equipo para crear sus carpetas de clave y serie, o «📷 Foto» para guardar fotos aquí.");
         ActionBar ab = getActionBar();
         if (ab != null) {
             ab.setTitle(atRoot ? "Mis carpetas" : current.getName());
@@ -239,12 +268,14 @@ public class MainActivity extends Activity {
     private void updateBar() {
         if (leftBtn == null) return;
         if (selecting) {
-            leftBtn.setText("✕  Cancelar");
-            rightBtn.setText(selected.isEmpty() ? "📂  Mover" : "📂  Mover (" + selected.size() + ")");
+            leftBtn.setText("✕ Cancelar");
+            scanBtn.setVisibility(View.GONE);
+            rightBtn.setText(selected.isEmpty() ? "📂 Mover" : "📂 Mover (" + selected.size() + ")");
             rightBtn.setAlpha(selected.isEmpty() ? 0.5f : 1f);
         } else {
-            leftBtn.setText("📁  Nueva carpeta");
-            rightBtn.setText("📷  Tomar foto");
+            leftBtn.setText("📁 Carpeta");
+            scanBtn.setVisibility(View.VISIBLE);
+            rightBtn.setText("📷 Foto");
             rightBtn.setAlpha(1f);
         }
     }
@@ -370,6 +401,7 @@ public class MainActivity extends Activity {
         super.onSaveInstanceState(out);
         out.putString("current", current.getAbsolutePath());
         if (pendingPhoto != null) out.putString("pending", pendingPhoto.getAbsolutePath());
+        if (scan.pending != null) out.putString("pendingScan", scan.pending.getAbsolutePath());
         if (pendingZipFolder != null) out.putString("pendingZip", pendingZipFolder.getAbsolutePath());
         if (pendingExcelFolder != null) out.putString("pendingExcel", pendingExcelFolder.getAbsolutePath());
         out.putBoolean("selecting", selecting);
@@ -648,6 +680,10 @@ public class MainActivity extends Activity {
     @Override
     protected void onActivityResult(int requestCode, int resultCode, Intent data) {
         super.onActivityResult(requestCode, resultCode, data);
+        if (requestCode == ScanController.REQ_SCAN) {
+            scan.onResult(resultCode);
+            return;
+        }
         if (requestCode == Actions.REQ_SAVE_ZIP) {
             File folder = pendingZipFolder;
             pendingZipFolder = null;
