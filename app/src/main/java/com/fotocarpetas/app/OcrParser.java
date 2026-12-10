@@ -251,15 +251,15 @@ final class OcrParser {
     }
 
     /**
-     * Serie: quita espacios y deja los grupos de números unidos por puntos,
-     * como en «082.37 - 09» → «082.37.09».
+     * Serie tal como está impresa: respeta cada signo (punto, guion, barra…) y solo quita los espacios,
+     * como en «082.37 - 09» → «082.37-09».
      */
     static String cleanSerie(String s) {
         String t = s.replaceAll("\\s+", "");
         t = fixDigitsNear(t);
-        // Solo las series totalmente numéricas se unen con puntos; las que tienen letras quedan tal cual.
-        if (t.matches("[0-9]+(?:[.\\-–—·•,_][0-9]+)+")) t = t.replaceAll("[\\-–—·•,_]", ".");
-        t = t.replaceAll("\\.{2,}", ".").replaceAll("^[.\\-/]+|[.\\-/]+$", "");
+        // Variantes tipográficas del mismo signo: guiones largos → «-», punto medio → «.».
+        t = t.replaceAll("[–—]", "-").replaceAll("[·•]", ".");
+        t = t.replaceAll("^[.\\-/,_]+|[.\\-/,_]+$", "");
         return t;
     }
 

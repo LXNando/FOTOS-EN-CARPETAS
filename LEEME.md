@@ -6,7 +6,8 @@ App para celular Android que funciona **sin internet**:
   - Foto de la **hoja del ambiente** → lee «CÓDIGO DEL AMBIENTE: A3-123», crea la carpeta del ambiente
     y guarda la foto en «Fotos generales» (opcional: dentro de la carpeta «UPSS …» y con las claves de la tabla).
   - Foto de la **placa/sticker del equipo** → lee «CÓDIGO: M-14» y «SERIE: 082.37 - 09», crea
-    `Ambiente / M-14 / 082.37.09`, guarda ahí la foto de la placa y abre la cámara para fotografiar el equipo.
+    `Ambiente / M-14 / 082.37-09` (la serie respeta cada signo tal como está impresa: puntos, guiones, barras…),
+    guarda ahí la foto de la placa y abre la cámara para fotografiar el equipo.
   - Siempre muestra lo leído para corregirlo antes de crear. Funciona aunque estés dentro de una clave
     o serie: ubica el ambiente solo.
 - Crear carpetas y subcarpetas (sin límite de niveles).
