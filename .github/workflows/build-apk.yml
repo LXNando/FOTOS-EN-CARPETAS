@@ -2,6 +2,10 @@ name: Generar APK
 
 on:
   push:
+    # La app web (carpeta web/) se publica aparte; no hace falta recompilar el APK por ella.
+    paths-ignore:
+      - 'web/**'
+      - '.github/workflows/pages.yml'
   workflow_dispatch:
 
 permissions:

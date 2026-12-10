@@ -1,4 +1,20 @@
-# Fotos en Carpetas (Android)
+# Fotos en Carpetas (Android y iPhone)
+
+## iPhone: app web instalable (carpeta `web/`)
+1. Abre en **Safari**: https://lxnando.github.io/FOTOS-EN-CARPETAS/
+2. Toca **Compartir** (cuadro con flecha ⬆︎) › **«Agregar a pantalla de inicio»**.
+3. Usa siempre la app desde ese ícono: funciona **sin internet** (incluido el escaneo) y las fotos
+   quedan guardadas dentro de la app. Lo que se guarde en la pestaña de Safari NO aparece en la app instalada.
+4. Respaldo: menú ⋮ › «Respaldar todo en un ZIP» y guárdalo en Archivos o iCloud de vez en cuando
+   (si se borra la app de la pantalla de inicio, se borran sus fotos).
+
+Tiene las mismas funciones que la versión Android: carpetas, fotos, notas, mover, selección múltiple,
+🔍 Escanear hoja de ambiente y placa (lector de texto Tesseract.js incluido, sin internet), Excel y ZIP.
+Se publica sola en GitHub Pages (rama `gh-pages`) cada vez que cambia la carpeta `web/`.
+
+---
+
+# Versión Android
 
 App para celular Android que funciona **sin internet**:
 
