@@ -32,7 +32,9 @@ App para celular Android que funciona **sin internet**:
 - **«Enviar como ZIP»**: crea el .zip y lo envía por WhatsApp, correo, Drive, Bluetooth…
 - **«Copiar a la Galería»** (Android 10+): copia las fotos al álbum `Pictures/FotoCarpetas`, respetando las mismas carpetas.
 
-No pide permiso de internet ni de cámara: usa la app de cámara del propio teléfono.
+Funciona sin internet: el lector de texto (Google ML Kit) lleva su modelo dentro de la app.
+Esa librería agrega el permiso de internet al APK para enviar estadísticas anónimas a Google cuando hay
+conexión; la app no lo necesita para nada. No pide permiso de cámara: usa la app de cámara del teléfono.
 Requiere Android 7.0 o superior.
 
 ## Dónde quedan las fotos

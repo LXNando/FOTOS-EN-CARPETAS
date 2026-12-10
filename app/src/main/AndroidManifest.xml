@@ -1,7 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
 
-    <!-- No se pide permiso de INTERNET: la app funciona 100% sin conexión. -->
+    <!-- La app funciona 100% sin conexión. El lector de texto (ML Kit, modelo incluido) agrega por su
+         cuenta INTERNET/ACCESS_NETWORK_STATE para estadísticas anónimas; la app no los usa. -->
     <!-- No se declara CAMERA: se usa la app de cámara del teléfono mediante un Intent. -->
 
     <queries>
